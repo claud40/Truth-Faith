@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-alabaster: #FAF8F4;
+  --color-parchment: #F2EDE4;
+  --color-limestone: #E5DFD3;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-sanctuary: #1B365D;
+  --color-sanctuary-dark: #122643;
+  --color-gold: #9A6B2F;
+  --color-gold-light: #D4A359;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F4;
+    color: #1C1917;
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html[data-font-size="sm"] {
+    font-size: 15px;
+  }
+
+  html[data-font-size="md"] {
+    font-size: 16px;
+  }
+
+  html[data-font-size="lg"] {
+    font-size: 17.5px;
+  }
+
+  html[data-font-size="xl"] {
+    font-size: 19px;
+  }
+
+  html[data-reading-comfort="relaxed"] main p,
+  html[data-reading-comfort="relaxed"] article p {
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+  }
+
+  html[data-reading-comfort="focused"] main article {
+    max-width: 68ch;
+  }
+
+  html.dark {
+    background-color: #111622;
+    color: #F2EFE9;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Dark Mode Surface & Ink Token Mapping (Preserves Sanctuary Navy & Gold Accents) */
+html.dark body {
+  background-color: #111622;
+  color: #F2EFE9;
+}
+
+html.dark .bg-\[\#FAF8F4\],
+html.dark .bg-\[\#FAF8F4\]\/95,
+html.dark .bg-\[\#FAF8F4\]\/80,
+html.dark .bg-\[\#FAF8F4\]\/70,
+html.dark .bg-\[\#FAF8F4\]\/60 {
+  background-color: #111622;
+}
+
+html.dark .bg-\[\#FFFFFF\],
+html.dark .bg-\[\#FFFFFF\]\/95 {
+  background-color: #192030;
+}
+
+html.dark .bg-\[\#F2EDE4\],
+html.dark .bg-\[\#F2EDE4\]\/80,
+html.dark .bg-\[\#F2EDE4\]\/70,
+html.dark .bg-\[\#F2EDE4\]\/60,
+html.dark .bg-\[\#F2EDE4\]\/55,
+html.dark .bg-\[\#F2EDE4\]\/50 {
+  background-color: #222B3E;
+}
+
+html.dark .border-\[\#E5DFD3\] {
+  border-color: #2E384D;
+}
+
+html.dark .text-\[\#1C1917\],
+html.dark .text-\[\#1C1917\]\/90 {
+  color: #F2EFE9;
+}
+
+html.dark .text-\[\#57534E\] {
+  color: #B4B0A8;
+}
+
+html.dark .text-\[\#1B365D\] {
+  color: #93B8EA;
+}
+
+html.dark .text-\[\#9A6B2F\] {
+  color: #E2B76B;
+}
+
+html.dark .bg-\[\#1B365D\] {
+  background-color: #214273;
+  color: #FAF8F4;
+}
+
+html.dark .text-\[\#FAF8F4\] {
+  color: #FAF8F4;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #F2EFE9;
+}
+
+/* Accessibility: High Contrast Mode */
+html.a11y-high-contrast .border-\[\#E5DFD3\] {
+  border-color: #57534E;
+}
+
+html.dark.a11y-high-contrast .border-\[\#E5DFD3\] {
+  border-color: #8E9BAE;
+}
+
+html.a11y-high-contrast .text-\[\#57534E\] {
+  color: #1C1917;
+}
+
+html.dark.a11y-high-contrast .text-\[\#57534E\] {
+  color: #FAF8F4;
+}
+
+/* Accessibility: Clear Focus Indicators */
+html.a11y-clear-focus :focus-visible {
+  outline: 3px solid #D4A359 !important;
+  outline-offset: 2px !important;
+}
+
+/* Accessibility: Reduced Motion Preference */
+html.a11y-reduced-motion {
+  scroll-behavior: auto;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

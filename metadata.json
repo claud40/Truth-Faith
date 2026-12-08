@@ -1,0 +1,6 @@
+{
+  "name": "Truth & Faith",
+  "description": "Discover. Share. Learn. Grow in Faith. A welcoming Christian content-sharing and biblical learning platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
